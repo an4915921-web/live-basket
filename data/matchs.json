@@ -1,0 +1,8 @@
+[
+  { "dom": "Lions",     "ext": "Aigles",    "sd": 78, "se": 70 },
+  { "dom": "Panthères", "ext": "Requins",   "sd": 65, "se": 72 },
+  { "dom": "Lions",     "ext": "Panthères", "sd": 80, "se": 61 },
+  { "dom": "Aigles",    "ext": "Requins",   "sd": 68, "se": 66 },
+  { "dom": "Requins",   "ext": "Lions",     "sd": 71, "se": 69 },
+  { "dom": "Aigles",    "ext": "Panthères", "sd": 77, "se": 60 }
+]
