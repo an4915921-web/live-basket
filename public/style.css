@@ -1,0 +1,12 @@
+body { font-family: system-ui, sans-serif; margin: 0; background: #0f172a; color: #f1f5f9; }
+header { padding: 1.5rem; text-align: center; background: linear-gradient(90deg, #f77f00, #009e60); }
+main { text-align: center; }
+table { width: 90%; max-width: 640px; margin: 2rem auto; border-collapse: collapse; }
+th, td { padding: .7rem; text-align: center; border-bottom: 1px solid #334155; }
+tbody tr:first-child { background: #f77f0033; font-weight: bold; }
+#leader { font-size: 1.2rem; }
+#etat { color: #94a3b8; font-size: .9rem; }
+a { color: #fbbf24; }
+form { display: grid; gap: .6rem; max-width: 360px; margin: 2rem auto; text-align: left; }
+input, button { padding: .5rem; font-size: 1rem; }
+#message { font-weight: bold; color: #86efac; }
