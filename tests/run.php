@@ -33,6 +33,10 @@ verifier('un score negatif est refuse', Classement::erreurs_match(['dom' => 'A',
 verifier('un score non numerique est refuse', Classement::erreurs_match(['dom' => 'A', 'ext' => 'B', 'sd' => 'x', 'se' => 70]) !== []);
 verifier("un match nul est refuse (pas d'egalite au basket)", Classement::erreurs_match(['dom' => 'A', 'ext' => 'B', 'sd' => 70, 'se' => 70]) !== []);
 
+// Branche feature/stats-paniers
+verifier('Lions : 227 paniers marques, 202 encaisses', $c[0]['pm'] === 227 && $c[0]['pe'] === 202);
+verifier('pm - pe = diff pour chaque equipe', array_sum(array_map(fn($e) => $e['pm'] - $e['pe'] === $e['diff'] ? 0 : 1, $c)) === 0);
+
 // Stockage : on travaille dans un dossier temporaire pour ne pas toucher aux vraies donnees.
 $tmp = sys_get_temp_dir() . '/livebasket_' . bin2hex(random_bytes(4));
 mkdir($tmp);
