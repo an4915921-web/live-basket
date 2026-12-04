@@ -51,6 +51,9 @@ class Classement
                 $erreurs[] = "score '$cle' invalide (entier positif attendu)";
             }
         }
+        if (!$erreurs && (int) $m['sd'] === (int) $m['se']) {
+            $erreurs[] = 'match nul impossible au basket';
+        }
         return $erreurs;
     }
 }
