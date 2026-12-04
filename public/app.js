@@ -6,7 +6,7 @@ async function afficher() {
     const data = await reponse.json();
     document.getElementById("titre").textContent = data.titre;
     document.querySelector("#classement tbody").innerHTML = data.classement.map((e, i) =>
-      `<tr><td>${i + 1}</td><td>${e.nom}</td><td>${e.j}</td><td>${e.v}</td><td>${e.pts}</td><td>${e.diff}</td></tr>`).join("");
+      `<tr><td>${i + 1}</td><td>${e.nom}</td><td>${e.j}</td><td>${e.v}</td><td>${e.pm}</td><td>${e.pe}</td><td>${e.pts}</td><td>${e.diff}</td></tr>`).join("");
     document.getElementById("leader").textContent =
       data.classement.length ? "Leader : " + data.classement[0].nom : "Aucun match";
     etat.textContent = data.matchs + " matchs · mis à jour à " + new Date().toLocaleTimeString("fr-FR");
