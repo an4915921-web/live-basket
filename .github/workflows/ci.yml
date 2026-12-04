@@ -1,0 +1,26 @@
+name: CI Live Basket
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php-version: ["8.2", "8.3"]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-version }}
+      - name: Lint (syntaxe PHP)
+        run: php tests/lint.php
+      - name: Tests unitaires
+        run: php tests/run.php
+      - name: Lire le secret
+        env:
+          MON_SECRET: ${{ secrets.MON_SECRET }}
+        run: |
+          php -r "echo getenv('MON_SECRET') ? 'Secret present' : 'Secret absent', PHP_EOL;"
